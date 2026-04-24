@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Architecture — 5 points clés</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Baloo+2:wght@700;800&display=swap" rel="stylesheet">
+<style>
+@page { size: 900px auto; margin: 0; }
+:root {
+  --stone:  #C9A96E;
+  --blue:   #4E8FD6;
+  --rust:   #C0624A;
+  --sage:   #6B9E7A;
+  --slate:  #7A8FA8;
+  --navy:   #0D1117;
+  --border: rgba(255,255,255,0.07);
+  --text:   #E8E4DC;
+  --muted:  #7A8490;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--navy);
+  font-family: 'Nunito', sans-serif;
+  color: var(--text);
+  width: 900px;
+  margin: 0 auto;
+}
+
+/* ── BANNER ── */
+.banner {
+  background: #0D1117;
+  padding: 52px 32px 40px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  border-bottom: 3px solid var(--stone);
+}
+.banner-bg {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 130px; opacity: .07;
+}
+.banner::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse at 15% 60%, rgba(201,169,110,.13) 0%, transparent 50%),
+    radial-gradient(ellipse at 85% 30%, rgba(78,143,214,.10) 0%, transparent 50%);
+}
+.banner-tag {
+  display: inline-block;
+  background: rgba(201,169,110,.10);
+  border: 1px solid rgba(201,169,110,.35);
+  color: var(--stone);
+  font-size: 11px; font-weight: 700; letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 4px 16px; border-radius: 20px;
+  margin-bottom: 16px; position: relative;
+}
+.banner h1 {
+  font-family: 'Baloo 2', cursive;
+  font-size: 58px; font-weight: 800;
+  line-height: 1.0; position: relative; letter-spacing: -1px;
+}
+.banner h1 em { color: var(--stone); font-style: normal; }
+.banner-sub { font-size: 15px; color: var(--muted); margin-top: 10px; position: relative; letter-spacing: .5px; }
+
+/* ── STRIPS ── */
+.strip {
+  margin: 22px 18px;
+  border-radius: 16px;
+  padding: 24px;
+  position: relative; overflow: hidden;
+}
+.strip-stone { background: linear-gradient(135deg,#1e1a0f,#17140c); border: 1px solid rgba(201,169,110,.22); }
+.strip-blue  { background: linear-gradient(135deg,#0c1a2e,#091422); border: 1px solid rgba(78,143,214,.22); }
+.strip-rust  { background: linear-gradient(135deg,#1e0e0a,#160a08); border: 1px solid rgba(192,98,74,.22); }
+.strip-sage  { background: linear-gradient(135deg,#0d1e12,#0a170e); border: 1px solid rgba(107,158,122,.22); }
+.strip-slate { background: linear-gradient(135deg,#0f1820,#0c1319); border: 1px solid rgba(122,143,168,.22); }
+
+.strip-head { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; }
+.strip-label { font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 3px; }
+.strip-htitle { font-family: 'Baloo 2', cursive; font-size: 21px; font-weight: 700; line-height: 1.2; }
+.strip-desc { font-size: 13px; color: var(--muted); line-height: 1.72; margin-bottom: 16px; }
+
+/* ── 2-COL GRID ── */
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+/* ── CARD BASE ── */
+.card {
+  background: rgba(255,255,255,.035);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 16px;
+}
+.card-title {
+  font-family: 'Baloo 2', cursive;
+  font-size: 15px; font-weight: 700;
+  margin-bottom: 7px; line-height: 1.2;
+}
+.card-body { font-size: 12px; color: var(--muted); line-height: 1.68; }
+.card-sub {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  text-transform: uppercase; margin-bottom: 5px;
+}
+.card-detail { font-size: 11px; color: var(--muted); line-height: 1.6; margin-top: 6px; font-style: italic; }
+
+/* ── PILLS ── */
+.pills { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 10px; }
+.pill {
+  border-radius: 30px; padding: 3px 11px;
+  font-size: 10px; font-weight: 700; letter-spacing: .3px;
+}
+.pill-stone { background: rgba(201,169,110,.10); color: var(--stone); border: 1px solid rgba(201,169,110,.25); }
+.pill-blue  { background: rgba(78,143,214,.10);  color: var(--blue);  border: 1px solid rgba(78,143,214,.25); }
+.pill-rust  { background: rgba(192,98,74,.10);   color: var(--rust);  border: 1px solid rgba(192,98,74,.25); }
+.pill-sage  { background: rgba(107,158,122,.10); color: var(--sage);  border: 1px solid rgba(107,158,122,.25); }
+.pill-slate { background: rgba(122,143,168,.10); color: var(--slate); border: 1px solid rgba(122,143,168,.25); }
+
+/* ── TIMELINE BANNER (section 1) ── */
+.timeline {
+  display: flex; gap: 0; margin-top: 4px;
+  border-radius: 12px; overflow: hidden;
+}
+.tl-item {
+  flex: 1; padding: 14px 12px;
+  border-right: 1px solid rgba(255,255,255,.06);
+  background: rgba(255,255,255,.03);
+}
+.tl-item:last-child { border-right: none; }
+.tl-year { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+.tl-name { font-family: 'Baloo 2', cursive; font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+.tl-desc { font-size: 10px; color: var(--muted); line-height: 1.55; }
+.tl-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  margin-bottom: 8px;
+}
+
+/* ── BAR ── */
+.bar-wrap { margin-top: 10px; display: flex; flex-direction: column; gap: 6px; }
+.bar-row { display: flex; align-items: center; gap: 8px; }
+.bar-lbl { font-size: 10px; color: var(--muted); width: 78px; flex-shrink: 0; }
+.bar-outer { flex: 1; height: 7px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden; }
+.bar-inner { height: 100%; border-radius: 4px; }
+.bar-val { font-size: 10px; font-weight: 700; width: 24px; text-align: right; color: var(--muted); }
+
+/* ── ACCENT QUOTE ── */
+.quote-block {
+  margin: 0 18px 0;
+  background: rgba(201,169,110,.06);
+  border-left: 3px solid var(--stone);
+  border-radius: 0 12px 12px 0;
+  padding: 16px 20px;
+}
+.quote-text { font-family: 'Baloo 2', cursive; font-size: 17px; font-weight: 700; color: var(--stone); line-height: 1.4; }
+.quote-author { font-size: 11px; color: var(--muted); margin-top: 6px; }
+
+/* ── FOOTER ── */
+.footer {
+  margin: 22px 18px 32px;
+  background: rgba(201,169,110,.05);
+  border: 1px solid rgba(201,169,110,.15);
+  border-radius: 14px; padding: 14px 20px;
+}
+.footer-title { font-size: 11px; font-weight: 700; color: var(--stone); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; }
+.footer-text { font-size: 10px; color: var(--muted); line-height: 1.85; word-break: break-all; }
+.footer-text strong { color: rgba(201,169,110,.7); }
+</style>
+</head>
+<body>
+
+<!-- BANNER -->
+<div class="banner">
+  <svg class="banner-bg" viewBox="0 0 900 130" preserveAspectRatio="xMidYMax meet" fill="none">
+    <rect x="0"   y="70" width="30" height="60" fill="#C9A96E"/>
+    <rect x="5"   y="50" width="20" height="20" fill="#C9A96E"/>
+    <rect x="35"  y="82" width="25" height="48" fill="#C9A96E"/>
+    <rect x="65"  y="35" width="40" height="95" fill="#C9A96E"/>
+    <rect x="72"  y="18" width="26" height="17" fill="#C9A96E"/>
+    <rect x="75"  y="6"  width="4"  height="12" fill="#C9A96E"/>
+    <rect x="110" y="60" width="35" height="70" fill="#C9A96E"/>
+    <rect x="150" y="48" width="28" height="82" fill="#C9A96E"/>
+    <rect x="183" y="75" width="20" height="55" fill="#C9A96E"/>
+    <rect x="208" y="38" width="45" height="92" fill="#C9A96E"/>
+    <rect x="218" y="22" width="5"  height="16" fill="#C9A96E"/>
+    <rect x="258" y="65" width="30" height="65" fill="#C9A96E"/>
+    <path d="M295,130 L295,52 Q312,22 329,52 L329,130" fill="#C9A96E"/>
+    <rect x="335" y="42" width="38" height="88" fill="#C9A96E"/>
+    <rect x="378" y="68" width="25" height="62" fill="#C9A96E"/>
+    <rect x="408" y="28" width="50" height="102" fill="#C9A96E"/>
+    <rect x="427" y="12" width="6"  height="16" fill="#C9A96E"/>
+    <ellipse cx="510" cy="58" rx="30" ry="14" fill="#C9A96E"/>
+    <rect x="483" y="58" width="54" height="72" fill="#C9A96E"/>
+    <rect x="542" y="40" width="42" height="90" fill="#C9A96E"/>
+    <rect x="551" y="22" width="5"  height="18" fill="#C9A96E"/>
+    <rect x="590" y="62" width="30" height="68" fill="#C9A96E"/>
+    <rect x="625" y="45" width="38" height="85" fill="#C9A96E"/>
+    <rect x="668" y="72" width="22" height="58" fill="#C9A96E"/>
+    <rect x="695" y="38" width="48" height="92" fill="#C9A96E"/>
+    <rect x="716" y="20" width="5"  height="18" fill="#C9A96E"/>
+    <rect x="748" y="58" width="30" height="72" fill="#C9A96E"/>
+    <rect x="783" y="50" width="40" height="80" fill="#C9A96E"/>
+    <rect x="828" y="40" width="35" height="90" fill="#C9A96E"/>
+    <rect x="868" y="65" width="32" height="65" fill="#C9A96E"/>
+  </svg>
+  <h1>L'<em>Architecture</em></h1>
+</div>
+
+<!-- CITATION -->
+<div class="quote-block" style="margin-top:22px">
+  <div class="quote-text">« L'architecture, c'est de la lumière jouant sur des formes. »</div>
+  <div class="quote-author">— Le Corbusier, architecte franco-suisse (1887–1965)</div>
+</div>
+
+<!-- ① CHRONOLOGIE -->
+<div class="strip strip-stone">
+  <div class="strip-head">
+    <div>
+      <div class="strip-label" style="color:var(--stone)">① Histoire</div>
+      <div class="strip-htitle">Les grandes périodes architecturales</div>
+    </div>
+  </div>
+  <div class="strip-desc">
+    Chaque civilisation laisse une empreinte bâtie. De la pierre taillée aux facades algorithmiques, l'architecture est le <strong style="color:var(--text)">miroir des époques</strong>.
+  </div>
+
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--stone)"></div>
+      <div class="tl-year" style="color:var(--stone)">Antiquité</div>
+      <div class="tl-name">Classique</div>
+      <div class="tl-desc">Ordres grecs et romains, colonnes, frontons, symétrie absolue. Parthenon, Colisée, Panthéon.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--blue)"></div>
+      <div class="tl-year" style="color:var(--blue)">XIe – XVe s.</div>
+      <div class="tl-name">Gothique</div>
+      <div class="tl-desc">Arcs brisés, ogives, vitraux. La verticalité comme aspiration spirituelle vers le ciel.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--slate)"></div>
+      <div class="tl-year" style="color:var(--slate)">XVe – XVIIe s.</div>
+      <div class="tl-name">Renaissance</div>
+      <div class="tl-desc">Retour à l'Antiquité, proportions mathématiques, perspective et humanisme architectural.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--rust)"></div>
+      <div class="tl-year" style="color:var(--rust)">XIXe – XXe s.</div>
+      <div class="tl-name">Modernisme</div>
+      <div class="tl-desc">Béton, acier, verre. «La forme suit la fonction». Le Corbusier, Mies van der Rohe, Bauhaus.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot" style="background:var(--sage)"></div>
+      <div class="tl-year" style="color:var(--sage)">XXIe s.</div>
+      <div class="tl-name">Contemporain</div>
+      <div class="tl-desc">Architecture paramétrique, bois massif CLT, bâtiments à énergie positive, façades végétales.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ② STYLES -->
+<div class="strip strip-blue">
+  <div class="strip-head">
+    <div>
+      <div class="strip-label" style="color:var(--blue)">② Styles majeurs</div>
+      <div class="strip-htitle">Six courants qui ont changé le regard</div>
+    </div>
+  </div>
+  <div class="strip-desc">
+    Au-delà de la chronologie, certains courants ont radicalement redéfini <strong style="color:var(--text)">ce qu'un bâtiment peut être</strong> — dans sa forme, son rapport au corps et à l'espace.
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-sub" style="color:var(--blue)">Baroque — XVIIe s.</div>
+      <div class="card-title" style="color:var(--text)">L'exubérance du mouvement</div>
+      <div class="card-body">Courbes, contre-courbes, trompe-l'œil et lumière dramatique. Le baroque cherche à émouvoir, à stupéfier. Versailles en est l'expression française la plus aboutie.</div>
+      <div class="pills"><span class="pill pill-blue">Courbes</span><span class="pill pill-blue">Ornement</span><span class="pill pill-blue">Théâtralité</span></div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--slate)">Art Nouveau — 1890–1910</div>
+      <div class="card-title" style="color:var(--text)">La nature comme modèle</div>
+      <div class="card-body">Lignes organiques inspirées du végétal, fer forgé, céramique colorée. Réaction contre l'industrialisation froide. Hector Guimard, Antoni Gaudí.</div>
+      <div class="pills"><span class="pill pill-slate">Végétal</span><span class="pill pill-slate">Artisanat</span><span class="pill pill-slate">Couleur</span></div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--rust)">Brutalisme — 1950–1980</div>
+      <div class="card-title" style="color:var(--text)">Le béton brut sans filtre</div>
+      <div class="card-body">Matériaux apparents, masses imposantes, honnêteté structurelle. Architecture sociale et politique, souvent controversée pour son rapport à l'humain.</div>
+      <div class="pills"><span class="pill pill-rust">Béton brut</span><span class="pill pill-rust">Massif</span><span class="pill pill-rust">Social</span></div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--stone)">Déconstructivisme — 1980 →</div>
+      <div class="card-title" style="color:var(--text)">L'ordre remis en question</div>
+      <div class="card-body">Fragments, angles déstabilisants, formes impossibles en apparence. Gehry, Hadid, Libeskind brisent les conventions de stabilité et de lecture.</div>
+      <div class="pills"><span class="pill pill-stone">Fragmenté</span><span class="pill pill-stone">Dynamique</span><span class="pill pill-stone">Complexe</span></div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--sage)">Biophilique — XXIe s.</div>
+      <div class="card-title" style="color:var(--text)">Réconcilier bâti et nature</div>
+      <div class="card-body">Intégration du vivant dans l'architecture : forêts verticales, toitures végétalisées, matériaux biosourcés. Réponse directe aux enjeux climatiques et au bien-être.</div>
+      <div class="pills"><span class="pill pill-sage">Végétalisation</span><span class="pill pill-sage">Biosourcé</span><span class="pill pill-sage">Bien-être</span></div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--blue)">Paramétrique — 2000 →</div>
+      <div class="card-title" style="color:var(--text)">L'algorithme comme outil</div>
+      <div class="card-body">Formes générées par code, optimisées pour la lumière, le vent ou les flux. L'ordinateur devient co-concepteur. MVRDV, BIG, Zaha Hadid Architects.</div>
+      <div class="pills"><span class="pill pill-blue">Algorithmique</span><span class="pill pill-blue">Optimisé</span><span class="pill pill-blue">Formes libres</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ③ MATÉRIAUX -->
+<div class="strip strip-rust">
+  <div class="strip-head">
+    <div>
+      <div class="strip-label" style="color:var(--rust)">③ Matériaux</div>
+      <div class="strip-htitle">Ce dont sont faits les bâtiments</div>
+    </div>
+  </div>
+  <div class="strip-desc">
+    Le choix des matériaux conditionne la <strong style="color:var(--text)">solidité, l'esthétique et l'empreinte carbone</strong>. Un matériau n'est jamais neutre — il porte une histoire, une texture, un poids symbolique.
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-sub" style="color:var(--stone)">Pierre naturelle</div>
+      <div class="card-title" style="color:var(--text)">L'éternité taillée</div>
+      <div class="card-body">Calcaire, granite, marbre — chaque pierre raconte un territoire. Thermiquement efficace, acoustiquement dense, son extraction reste localement impactante.</div>
+      <div class="bar-wrap">
+        <div class="bar-row"><div class="bar-lbl">Résistance</div><div class="bar-outer"><div class="bar-inner" style="width:78%;background:var(--stone)"></div></div><div class="bar-val">78%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Durabilité</div><div class="bar-outer"><div class="bar-inner" style="width:95%;background:var(--stone)"></div></div><div class="bar-val">95%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Bilan carbone</div><div class="bar-outer"><div class="bar-inner" style="width:55%;background:var(--sage)"></div></div><div class="bar-val">+</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--slate)">Béton armé</div>
+      <div class="card-title" style="color:var(--text)">Le matériau du XXe siècle</div>
+      <div class="card-body">Plastique, économique, capable de grandes portées. Le béton a rendu possible les tours et les parkings, mais représente 8% des émissions mondiales de CO₂.</div>
+      <div class="bar-wrap">
+        <div class="bar-row"><div class="bar-lbl">Résistance</div><div class="bar-outer"><div class="bar-inner" style="width:88%;background:var(--slate)"></div></div><div class="bar-val">88%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Durabilité</div><div class="bar-outer"><div class="bar-inner" style="width:72%;background:var(--slate)"></div></div><div class="bar-val">72%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Bilan carbone</div><div class="bar-outer"><div class="bar-inner" style="width:18%;background:var(--rust)"></div></div><div class="bar-val">—</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--sage)">Bois massif contrecollé (CLT)</div>
+      <div class="card-title" style="color:var(--text)">La renaissance du bois</div>
+      <div class="card-body">Le bois lamellé-croisé rivalise aujourd'hui avec le béton pour des immeubles jusqu'à 18 étages. Il stocke le CO₂, régule l'humidité et offre une ambiance chaleureuse incomparable.</div>
+      <div class="bar-wrap">
+        <div class="bar-row"><div class="bar-lbl">Résistance</div><div class="bar-outer"><div class="bar-inner" style="width:65%;background:var(--sage)"></div></div><div class="bar-val">65%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Durabilité</div><div class="bar-outer"><div class="bar-inner" style="width:70%;background:var(--sage)"></div></div><div class="bar-val">70%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Bilan carbone</div><div class="bar-outer"><div class="bar-inner" style="width:90%;background:var(--sage)"></div></div><div class="bar-val">+++</div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--blue)">Acier & verre</div>
+      <div class="card-title" style="color:var(--text)">La transparence structurelle</div>
+      <div class="card-body">L'acier libère les espaces des murs porteurs. Le verre dissout les frontières entre dedans et dehors. Ensemble, ils définissent l'esthétique des tours contemporaines.</div>
+      <div class="bar-wrap">
+        <div class="bar-row"><div class="bar-lbl">Résistance</div><div class="bar-outer"><div class="bar-inner" style="width:95%;background:var(--blue)"></div></div><div class="bar-val">95%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Durabilité</div><div class="bar-outer"><div class="bar-inner" style="width:82%;background:var(--blue)"></div></div><div class="bar-val">82%</div></div>
+        <div class="bar-row"><div class="bar-lbl">Bilan carbone</div><div class="bar-outer"><div class="bar-inner" style="width:25%;background:var(--rust)"></div></div><div class="bar-val">—</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ④ ÉLÉMENTS -->
+<div class="strip strip-sage">
+  <div class="strip-head">
+    <div>
+      <div class="strip-label" style="color:var(--sage)">④ Composantes</div>
+      <div class="strip-htitle">Lire un bâtiment comme un langage</div>
+    </div>
+  </div>
+  <div class="strip-desc">
+    Un édifice se décompose en éléments fondamentaux qui dialoguent. <strong style="color:var(--text)">Les comprendre, c'est décoder l'intention de l'architecte</strong> — pourquoi cette fenêtre ici, pourquoi cette hauteur sous plafond.
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title" style="color:var(--sage)">Structure porteuse</div>
+      <div class="card-body">Poteaux, poutres, voiles et dalles constituent le squelette invisible du bâtiment. Elle détermine les portées maximales, les possibilités spatiales et la résistance aux contraintes extérieures — charge, vent, séisme.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--sage)">Enveloppe et façade</div>
+      <div class="card-body">Peau du bâtiment, la façade gère les apports lumineux, thermiques et acoustiques simultanément. Vitrage, bardage, mur-rideau — chaque choix est à la fois technique, économique et esthétique.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--sage)">Espaces de circulation</div>
+      <div class="card-body">Escaliers, rampes, halls et couloirs organisent les flux humains dans le temps et l'espace. Une bonne circulation est presque invisible — on s'y déplace naturellement, sans hésitation ni friction.</div>
+    </div>
+    <div class="card">
+      <div class="card-title" style="color:var(--sage)">Lumière naturelle</div>
+      <div class="card-body">L'orientation, la dimension et la position des ouvertures transforment radicalement l'ambiance d'un espace. La lumière est le matériau invisible de l'architecte — elle change avec l'heure, la saison, le temps.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ⑤ PRINCIPES & MÉTIERS -->
+<div class="strip strip-slate">
+  <div class="strip-head">
+    <div>
+      <div class="strip-label" style="color:var(--slate)">⑤ Principes fondateurs</div>
+      <div class="strip-htitle">Ce que Vitruve a posé il y a 2 000 ans</div>
+    </div>
+  </div>
+  <div class="strip-desc">
+    Au Ier siècle av. J.‑C., l'architecte romain Vitruve posait trois piliers intemporels. Aujourd'hui, un quatrième s'impose face aux enjeux climatiques. <strong style="color:var(--text)">Ces principes guident encore chaque projet</strong>, qu'il s'agisse d'une maison ou d'un gratte-ciel.
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <div class="card-sub" style="color:var(--slate)">Firmitas</div>
+      <div class="card-title" style="color:var(--text)">La solidité</div>
+      <div class="card-body">Un bâtiment doit tenir dans le temps. La structure répond aux charges permanentes et aux événements exceptionnels — séismes, vents violents, variations thermiques sur des décennies.</div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--slate)">Utilitas</div>
+      <div class="card-title" style="color:var(--text)">L'utilité</div>
+      <div class="card-body">L'espace doit répondre aux usages de ses occupants. Un bon plan, c'est une organisation spatiale qui rend la vie, le travail ou le soin fluides, intuitifs et agréables.</div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--stone)">Venustas</div>
+      <div class="card-title" style="color:var(--text)">La beauté</div>
+      <div class="card-body">L'architecture est aussi un art. Proportions, rythme des façades, jeux de matières, couleurs et lumière créent une émotion qui s'inscrit dans la mémoire collective d'une ville.</div>
+    </div>
+    <div class="card">
+      <div class="card-sub" style="color:var(--sage)">Durabilitas</div>
+      <div class="card-title" style="color:var(--text)">La durabilité</div>
+      <div class="card-body">Quatrième pilier contemporain : bâtir en pensant à l'empreinte carbone sur le cycle de vie complet, à la réversibilité des usages, et au bien-être des générations futures.</div>
+    </div>
+  </div>
+</div>
+
+
+
+</body>
+</html>
